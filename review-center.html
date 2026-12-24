@@ -2,37 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d3027">
-<meta name="description" content="مركز ضبط ومراجعة المحتوى العلمي في مشروع مشكاة القراءات.">
-<title>مركز المراجعة العلمية | مشكاة القراءات</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./public/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<meta name="description" content="واجهة مراجعة واعتماد المحتوى القرائي في مشكاة القراءات.">
+<title>المراجعة العلمية | مشكاة القراءات</title>
+<link rel="stylesheet" href="./styles.css">
 <style>
-.review{background:#f7f5ef;min-height:70vh;padding:52px 6% 80px}.review-wrap{max-width:1080px;margin:auto}.review-head{text-align:center;max-width:780px;margin:0 auto 30px}.review-head h1{font-size:clamp(30px,5vw,44px);color:#0d3027;margin:8px}.review-head p{font-size:13px;line-height:2;color:#68736c}.review-alert{background:#fff8e9;border:1px solid #e6d6b5;border-right:4px solid #b18a4e;padding:15px 18px;color:#685532;font-size:12px;line-height:2;margin:22px 0}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.review-card{background:white;border:1px solid #e5e1d7;padding:18px}.review-card h2{font-size:15px;color:#0d3027;margin:0 0 8px}.review-card p{font-size:11px;line-height:1.9;color:#69736b;margin:0}.status-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}.status{background:white;border:1px solid #e4dfd3;padding:12px 8px;text-align:center;font-size:10px;color:#536056}.status b{display:block;font-size:12px;color:#0d3027;margin-bottom:5px}.steps{background:white;border:1px solid #e5e1d7;padding:22px;margin-top:18px}.steps h2{font-size:18px;color:#0d3027;margin:0 0 14px}.steps ol{margin:0;padding-right:20px;color:#59665c;font-size:12px;line-height:2.2}.sample{margin-top:18px;background:#fff;border:1px solid #e5e1d7;padding:20px}.sample h2{font-size:17px;color:#0d3027;margin:0 0 8px}.sample p{font-size:11px;color:#69736b;line-height:2}.sample label{display:block;font-size:11px;color:#536056;margin:12px 0 5px}.sample input,.sample select,.sample textarea{width:100%;padding:11px;border:1px solid #dcd7cb;background:#fff;font:inherit;font-size:12px}.sample textarea{min-height:75px;resize:vertical}.sample button{margin-top:12px;border:0;background:#0d3027;color:white;padding:11px 18px;font:inherit;cursor:pointer}.result{font-size:11px;color:#236348;margin-top:10px;min-height:20px}.review-foot{font-size:10px;color:#7b8179;margin-top:18px;line-height:2}
-@media(max-width:760px){.review{padding:38px 5% 60px}.review-grid{grid-template-columns:1fr}.status-list{grid-template-columns:repeat(2,1fr)}}
-</style></head>
+.review-page{background:#f7f5ef;min-height:72vh;padding:36px 5% 70px}.review-wrap{max-width:1100px;margin:auto}.review-head h1{color:#0d3027;font-size:clamp(26px,4vw,38px);margin:8px 0}.review-head p{color:#657168;line-height:1.9}.review-alert{padding:14px 16px;background:#fff4df;color:#72531d;line-height:1.9;margin:18px 0}.review-list{display:grid;gap:14px;margin-top:18px}.review-item{background:#fff;border:1px solid #e5e1d7;padding:18px}.review-item h2{font-size:18px;color:#153b2e;margin:0 0 8px}.review-item p,.review-meta{font-size:13px;color:#647168;line-height:1.9}.review-meta{display:flex;gap:12px;flex-wrap:wrap}.review-actions{display:grid;gap:10px;margin-top:14px}.review-actions textarea,.review-actions select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #dcded5;background:white;font:inherit}.review-actions button{font:inherit;border:0;background:#0d3027;color:#fff;padding:10px 16px;cursor:pointer}.review-actions button:disabled{opacity:.55;cursor:wait}.review-actions .secondary{background:#f0eee6;color:#254634;border:1px solid #d9dfd5}.review-decisions{border-top:1px solid #e9e6de;margin-top:14px;padding-top:12px}.decision{padding:8px 10px;background:#f6f5f0;margin:6px 0;font-size:12px;line-height:1.8}.review-empty{background:#fff;border:1px solid #e5e1d7;padding:22px;color:#66736a;line-height:2}.review-status{font-size:12px;color:#236348;min-height:20px}.review-status.error{color:#a33b2f}@media(min-width:700px){.review-actions{grid-template-columns:1fr 220px}.review-actions textarea{grid-column:1/-1}.review-actions button{grid-column:1/-1;justify-self:start}}
+</style>
+</head>
 <body>
-<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><nav class="desktop-nav"><a href="./index.html">الرئيسية</a><a href="./encyclopedia.html">الموسوعة القرائية</a><a href="./academy.html">الأكاديمية</a><a href="./majalis.html">المجالس والتلقي</a></nav><a class="top-cta" href="./index.html">الرئيسية ←</a></header>
-<main class="review"><div class="review-wrap">
-<div class="review-head"><span class="eyebrow">ضبط المحتوى وحفظ الأمانة</span><h1>مركز المراجعة العلمية</h1><p>إطار تنظيمي لتوثيق مصادر المواد القرائية ومراجعتها وإدارة إصداراتها قبل إتاحتها للطلاب.</p></div>
-<div class="review-alert"><strong>حالة التنفيذ:</strong> جرى إعداد أساس سير المراجعة داخل قاعدة البيانات: أدوار منفصلة للمراجع العلمي ومسؤول النشر، وتسجيل قرارات المراجعة، واشتراط موافقتين مستقلتين قبل النشر. لم تُعيّن لجنة علمية أو أعضاء بعد، ولم تُسجل مواد أو مراجعات فعلية. هذه الصفحة ما تزال تعريفية ولا تنفذ المراجعات أو النشر.</div>
-<div class="review-grid">
-<article class="review-card"><h2>توثيق المصدر</h2><p>تسجيل عنوان المرجع ومؤلفه وطبعتِه والجزء والصفحة أو الباب، مع التحقق من حقوق الاستخدام.</p></article>
-<article class="review-card"><h2>مراجعة متخصصة</h2><p>إسناد المادة إلى مختص في مجالها، ومراجعة مستقلة ثانية عند الحاجة، وتوثيق الملاحظات.</p></article>
-<article class="review-card"><h2>إدارة الإصدارات</h2><p>حفظ رقم الإصدار وتاريخ التعديل وسبب التغيير، وإتاحة سجل التصحيح والسحب عند اللزوم.</p></article>
-</div>
-<h2 style="color:#0d3027;font-size:18px;margin:26px 0 8px">حالات المادة العلمية</h2>
-<div class="status-list"><div class="status"><b>مسودة</b>لم تبدأ المراجعة</div><div class="status"><b>قيد المراجعة</b>تحت الفحص</div><div class="status"><b>معتمد علمياً</b>بعد قرار موثق</div><div class="status"><b>يحتاج إلى تحديث</b>مراجعة لازمة</div><div class="status"><b>موقوف للمراجعة</b>غير متاح للنشر</div></div>
-<section class="steps"><h2>دورة اعتماد المادة المقترحة</h2><ol><li>إعداد المحتوى وتحديد نطاقه وربطه بمصدر وموضع إحالة دقيق.</li><li>مراجعة أولى من مختص مؤهل في المجال المحدد.</li><li>مراجعة مستقلة ثانية للمسائل الحساسة أو محل الاشتباه.</li><li>تسجيل الملاحظات والتعديلات والرد عليها.</li><li>قرار الاعتماد من أصحاب الصلاحية العلمية، لا من المطور أو النظام الآلي.</li><li>إصدار مرقم مع تاريخ وسجل تغييرات قابل للتدقيق.</li></ol></section>
-<section class="sample"><h2>بطاقة توثيق تجريبية</h2><p>هذا النموذج للعرض المحلي فقط ولا يحفظ البيانات. مسار المراجعة الفعلي موجود في قاعدة البيانات، وستُربط به واجهة اللجنة بعد اعتماد الأعضاء وتعيينهم بصلاحيات موثقة.</p>
-<label for="item">عنوان المادة أو المسألة</label><input id="item" maxlength="160" placeholder="مثال: عنوان مسألة قيد الدراسة">
-<label for="source">المرجع وموضع الإحالة</label><input id="source" maxlength="220" placeholder="اسم الكتاب، المؤلف، الطبعة، الجزء/الصفحة">
-<label for="state">الحالة المقترحة</label><select id="state"><option>مسودة</option><option>قيد المراجعة</option><option>يحتاج إلى تحديث</option><option>موقوف للمراجعة</option><option>معتمد علمياً — لا تستخدم إلا بعد اعتماد حقيقي موثق</option></select>
-<label for="notes">ملاحظات التوثيق</label><textarea id="notes" maxlength="600" placeholder="بيّن ما يحتاج إلى تحقق أو مراجعة"></textarea>
-<button type="button" id="preview">إنشاء ملخص محلي</button><div class="result" id="result" aria-live="polite"></div>
-</section>
-<p class="review-foot">ضابط نشر: لا تُعرض مادة للطلاب بوصفها معتمدة إلا بعد استكمال صلاحيات المراجعة وتوثيق قرار الاعتماد ومصدره. الذكاء الاصطناعي أداة مساعدة تنظيمية، وليس مرجعاً علمياً أو جهة اعتماد.</p>
+<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><nav class="desktop-nav"><a href="./index.html">الرئيسية</a><a href="./encyclopedia.html">الموسوعة القرائية</a><a href="./admin.html">الإدارة المركزية</a></nav><a class="top-cta" href="./admin.html">لوحة الإدارة ←</a></header>
+<main class="review-page"><div class="review-wrap">
+<div class="review-head"><span class="eyebrow">ضبط المحتوى وحفظ الأمانة</span><h1>مركز المراجعة العلمية</h1><p>تسجيل مراجعات المختصين، وفصل المراجعة عن النشر، وعدم إتاحة المادة إلا بعد موافقتين مستقلتين.</p></div>
+<div id="review-alert" class="review-alert" role="status">جارٍ التحقق من الجلسة والصلاحيات…</div>
+<div id="review-list" class="review-list"></div>
 </div></main>
 <footer><a class="brand footer-brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><p>العلم أمانة، والتلقي أصل.</p><span class="copyright">© <span id="year"></span> مشكاة القراءات</span></footer>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('preview').addEventListener('click',()=>{const item=document.getElementById('item').value.trim(),source=document.getElementById('source').value.trim(),state=document.getElementById('state').value,notes=document.getElementById('notes').value.trim();const out=document.getElementById('result');if(!item||!source){out.textContent='أدخل عنوان المادة والمرجع أولاً.';return;}out.textContent='ملخص محلي فقط — '+item+' | '+source+' | الحالة: '+state+(notes?' | ملاحظات: '+notes:'')+' — لم يُحفظ ولم يُرسل.';});
-</script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" defer></script>
+<script src="./scientific-review.js?v=202612241500" defer></script>
+</body></html>
