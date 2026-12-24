@@ -3,7 +3,7 @@
 const URL='https://jsiqcukwssuvrkvoaxpy.supabase.co';
 const KEY='sb_publishable_FF1gAS2SVVfrVjtHXu6rfw_9MO0-D2c';
 const $=id=>document.getElementById(id);
-let client=null,currentUser=null,students=[],sessions=[];
+let client=null,currentUser=null,currentProfileId=null,students=[],sessions=[];
 function showError(message){$('qari-error').textContent=message;$('qari-error').hidden=false;}
 function setEmpty(id,message){$(id).replaceChildren();const p=document.createElement('p');p.className='qari-empty';p.textContent=message;$(id).appendChild(p);}
 function addText(parent,tag,value,className){const el=document.createElement(tag);el.textContent=value??'';if(className)el.className=className;parent.appendChild(el);return el;}
@@ -18,7 +18,7 @@ async function init(){
  if(!data.session){$('qari-loading').hidden=true;showError('هذه المساحة مخصصة للمقرئين المسجلين. يرجى تسجيل الدخول أولاً.');const a=document.createElement('a');a.href='./account.html';a.textContent='الانتقال إلى بوابة الحسابات';$('qari-error').appendChild(document.createElement('br'));$('qari-error').appendChild(a);return;}
  currentUser=data.session.user;
  const me=await client.from('users').select('id,display_name,email,status').eq('auth_user_id',currentUser.id).maybeSingle();
- if(me.error||!me.data){$('qari-loading').hidden=true;return showError('تعذر العثور على ملف الحساب المرتبط.');}
+ if(me.error||!me.data){$('qari-loading').hidden=true;return showError('تعذر العثور على ملف الحساب المرتبط.');}\n currentProfileId=me.data.id;
  const profile=await client.from('qari_profiles').select('verification_status,biography,verified_at').eq('user_id',me.data.id).maybeSingle();
  $('qari-loading').hidden=true;
  if(profile.error){return showError('تعذر التحقق من ملف المقرئ.');}
@@ -68,7 +68,7 @@ function populateFeedbackSelect(){
 $('session-form').addEventListener('submit',async e=>{
  e.preventDefault();const studentId=$('session-student').value,scope=$('session-scope').value.trim();if(!studentId||!scope)return;
  const button=e.currentTarget.querySelector('button');button.disabled=true;$('session-message').textContent='جارٍ إنشاء الجلسة…';
- const {data,error}=await client.from('recitation_sessions').insert({student_user_id:studentId,teacher_user_id:students.length? (await client.from('users').select('id').eq('auth_user_id',currentUser.id).maybeSingle()).data?.id:null,scope_description:scope,status:'planned'}).select('id,student_user_id,scope_description,status,started_at,completed_at').single();
+ const {data,error}=await client.from('recitation_sessions').insert({student_user_id:studentId,teacher_user_id:currentProfileId,scope_description:scope,status:'planned'}).select('id,student_user_id,scope_description,status,started_at,completed_at').single();
  button.disabled=false;
  if(error){$('session-message').textContent='تعذر إنشاء الجلسة. تحقق من ارتباط الطالب وصلاحية المقرئ.';return;}
  sessions.unshift(data);renderSessions();populateFeedbackSelect();$('session-scope').value='';$('session-message').textContent='تم إنشاء جلسة مجدولة بنجاح.';
