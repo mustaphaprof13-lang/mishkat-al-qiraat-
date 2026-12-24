@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>توثيق الفهرس | مشكاة القراءات</title><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html">مشكاة القراءات</a><a href="./qiraat-catalog.html">فهرس القراءات</a></header>
+<main class="catalog-page"><div class="catalog-wrap">
+<h1>ربط الاستشهادات العلمية</h1>
+<p>اربط الإمام أو الراوي أو الطريق باستشهاد مسجل في المكتبة المرجعية. الربط لا يعني اعتماداً علمياً.</p>
+<div id="message" role="status">جارٍ التحقق من الجلسة…</div>
+<form id="link-form">
+<label>نوع العنصر <select id="kind"><option value="imam">إمام</option><option value="narrator">راوٍ</option><option value="path">طريق</option></select></label>
+<label>العنصر <select id="entity" required></select></label>
+<label>الاستشهاد <select id="citation" required></select></label>
+<button type="submit">ربط الاستشهاد</button>
+</form>
+<h2>الروابط المسجلة</h2><ul id="links"></ul>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+const db=window.supabase.createClient('https://jsiqcukwssuvrkvoaxpy.supabase.co','sb_publishable_FF1gAS2SVVfrVjtHXu6rfw_9MO0-D2c',{auth:{persistSession:true,autoRefreshToken:true}});
+const el=id=>document.getElementById(id);
+const configs={imam:{table:'qiraat_imams',link:'qiraat_imam_citations',fk:'imam_id',name:'name_ar'},narrator:{table:'qiraat_narrators',link:'qiraat_narrator_citations',fk:'narrator_id',name:'name_ar'},path:{table:'transmission_paths',link:'transmission_path_citations',fk:'path_id',name:'path_name'}};
+let data={};
+function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.appendChild(o);}
+function message(text,error){el('message').textContent=text;el('message').style.color=error?'#a33':'#286348';}
+async function init(){
+ const session=await db.auth.getSession();
+ if(!session.data.session){message('يرجى تسجيل الدخول أولاً.',true);return;}
+ const perm=await db.rpc('admin_has_permission',{permission_code:'qiraat.catalog.manage'});
+ if(perm.error||perm.data!==true){message('هذه الصفحة مخصصة لمدير الفهرس المخول.',true);return;}
+ const [im,na,pa,ci,so]=await Promise.all([
+ db.from('qiraat_imams').select('id,name_ar'),
+ db.from('qiraat_narrators').select('id,name_ar'),
+ db.from('transmission_paths').select('id,path_name'),
+ db.from('citations').select('id,source_id,volume,page,section,verification_status'),
+ db.from('sources').select('id,title')
+ ]);
+ for(const r of [im,na,pa,ci,so])if(r.error){message('تعذر تحميل عناصر الفهرس أو المراجع. تحقق من صلاحيات المكتبة.',true);return;}
+ data={im,na,pa,ci,so};
+ for(const c of ci.data){const s=so.data.find(x=>x.id===c.source_id);c.label=(s?s.title:'مصدر')+' — '+[c.volume,c.page,c.section].filter(Boolean).join(' / ')+' ('+c.verification_status+')';}
+ el('citation').replaceChildren();ci.data.forEach(c=>option(el('citation'),c.id,c.label));
+ await refreshEntities();await refreshLinks();message('تم التحقق من صلاحية إدارة الفهرس.');
+}
+async function refreshEntities(){
+ const cfg=configs[el('kind').value],result=data[el('kind').value==='imam'?'im':el('kind').value==='narrator'?'na':'pa'];
+ el('entity').replaceChildren();result.data.forEach(x=>option(el('entity'),x.id,x[cfg.name]));
+}
+async function refreshLinks(){
+ el('links').replaceChildren();
+ for(const kind of Object.keys(configs)){
+ const cfg=configs[kind],r=await db.from(cfg.link).select(cfg.fk+',citation_id');
+ if(r.error)continue;
+ for(const link of r.data){const e=data[kind==='imam'?'im':kind==='narrator'?'na':'pa'].data.find(x=>x.id===link[cfg.fk]);const c=data.ci.data.find(x=>x.id===link.citation_id);const li=document.createElement('li');li.textContent=(e?e[cfg.name]:'عنصر')+' ← '+(c?c.label:'استشهاد');el('links').appendChild(li);}
+ }
+}
+el('kind').addEventListener('change',refreshEntities);
+el('link-form').addEventListener('submit',async e=>{
+ e.preventDefault();const cfg=configs[el('kind').value];const row={[cfg.fk]:el('entity').value,citation_id:el('citation').value};
+ const r=await db.from(cfg.link).insert(row);if(r.error){message('تعذر الربط؛ ربما الرابط موجود مسبقاً أو الاستشهاد غير متاح.',true);return;}
+ message('تم الربط. لم يتم اعتماد العنصر أو الاستشهاد.');await refreshLinks();
+});
+window.addEventListener('load',init,{once:true});
+})();
+</script>
+</body></html>
