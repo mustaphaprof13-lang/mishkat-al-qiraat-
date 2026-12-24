@@ -5,6 +5,28 @@ const $=id=>document.getElementById(id);let db,profileId,users=[],qariProfiles=[
 function msg(id,t){$(id).textContent=t;$(id).hidden=false;}
 function el(parent,tag,t,cls){const x=document.createElement(tag);x.textContent=String(t??'—');if(cls)x.className=cls;parent.appendChild(x);return x;}
 function empty(id,t){$(id).replaceChildren();el($(id),'p',t,'admin-note');}
+
+function showAdminLogin(){
+ const host=$('admin-error');host.hidden=true;
+ const panel=document.createElement('section');panel.className='admin-card';panel.style.maxWidth='520px';panel.style.margin='18px auto';
+ const title=document.createElement('h2');title.textContent='تسجيل دخول الإدارة';panel.appendChild(title);
+ const note=document.createElement('p');note.className='admin-status';note.textContent='أدخل بيانات حسابك الإداري هنا مباشرة. كلمة المرور لا تُرسل إلى أي جهة غير Supabase ولا تشاركها في المحادثة.';panel.appendChild(note);
+ const form=document.createElement('form');form.className='admin-form';
+ const emailLabel=document.createElement('label');emailLabel.textContent='البريد الإلكتروني';
+ const email=document.createElement('input');email.type='email';email.required=true;email.autocomplete='username';email.dir='ltr';email.placeholder='البريد المسجل في المنصة';emailLabel.appendChild(email);
+ const passLabel=document.createElement('label');passLabel.textContent='كلمة المرور';
+ const pass=document.createElement('input');pass.type='password';pass.required=true;pass.autocomplete='current-password';pass.dir='ltr';passLabel.appendChild(pass);
+ const button=document.createElement('button');button.type='submit';button.className='primary';button.textContent='دخول لوحة الإدارة';
+ const status=document.createElement('p');status.className='admin-status';status.setAttribute('role','status');
+ form.append(emailLabel,passLabel,button,status);panel.appendChild(form);$('admin-loading').after(panel);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();button.disabled=true;status.textContent='جارٍ التحقق من الحساب…';
+  const result=await db.auth.signInWithPassword({email:email.value.trim(),password:pass.value});
+  button.disabled=false;
+  if(result.error){status.textContent='تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور ثم أعد المحاولة.';console.error('Admin sign-in failed',result.error);return;}
+  pass.value='';panel.remove();$('admin-loading').hidden=false;$('admin-loading').textContent='تم تسجيل الدخول؛ جارٍ التحقق من الصلاحيات…';await init();
+ });
+}
 async function init(){
  if(!window.supabase?.createClient){$('admin-loading').hidden=true;return msg('admin-error','تعذر تحميل مكتبة الحسابات.');}
  db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -15,7 +37,7 @@ async function init(){
    await new Promise(resolve=>setTimeout(resolve,500));
  }
  if(sessionError){$('admin-loading').hidden=true;console.error('Admin session read failed',sessionError);return msg('admin-error','تعذر قراءة جلسة الدخول من التخزين المحلي للمتصفح. افتح بوابة الحسابات ولوحة الإدارة في المتصفح نفسه، ثم أعد المحاولة.');}
- if(!sessionResult){$('admin-loading').hidden=true;return msg('admin-error','لا توجد جلسة دخول محفوظة في هذا المتصفح. ارجع إلى بوابة الحسابات، وتأكد من ظهور حالة الحساب، ثم افتح لوحة الإدارة من الرابط الموجود داخل بطاقة الحساب وفي المتصفح نفسه.');}
+ if(!sessionResult){$('admin-loading').hidden=true;return showAdminLogin();}
  const verified=await db.auth.getUser();if(verified.error||!verified.data.user){$('admin-loading').hidden=true;return msg('admin-error','تعذر التحقق من هوية الجلسة. سجّل الخروج ثم ادخل مجدداً.');}
  const activeEmail=verified.data.user.email||'غير متاح';
  const me=await db.from('users').select('id').eq('auth_user_id',verified.data.user.id).maybeSingle();
