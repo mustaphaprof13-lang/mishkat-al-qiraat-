@@ -3,7 +3,7 @@
 const URL='https://jsiqcukwssuvrkvoaxpy.supabase.co';
 const KEY='sb_publishable_FF1gAS2SVVfrVjtHXu6rfw_9MO0-D2c';
 const $=id=>document.getElementById(id);
-let db,canReview=false,canPublish=false;
+let db,canReview=false,canPublish=false,currentProfileId=null;
 function node(parent,tag,value,cls){const n=document.createElement(tag);n.textContent=String(value??'');if(cls)n.className=cls;parent.appendChild(n);return n;}
 function alert(text,error=false){const a=$('review-alert');a.textContent=text;a.style.background=error?'#fff0ed':'#fff4df';a.style.color=error?'#8a3529':'#72531d';}
 function decisionLabel(d){return ({approve:'موافقة',request_changes:'طلب تعديل',reject:'رفض',hold:'إيقاف للمراجعة'})[d]||d;}
@@ -13,7 +13,7 @@ async function start(){
  db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const s=await db.auth.getSession();
  if(s.error||!s.data.session){alert('يلزم تسجيل الدخول أولاً. افتح بوابة الحسابات ثم عُد إلى هذه الصفحة.');const a=node($('review-list'),'a','فتح بوابة الحسابات');a.href='./account.html';return;}
- const [r,p]=await Promise.all([
+ const authUser=await db.auth.getUser();\n if(authUser.error||!authUser.data.user){alert('تعذر التحقق من هوية الحساب.',true);return;}\n const profile=await db.from('users').select('id').eq('auth_user_id',authUser.data.user.id).maybeSingle();\n if(profile.error||!profile.data){alert('لا يوجد ملف حساب مرتبط بالجلسة.',true);return;}\n currentProfileId=profile.data.id;\n const [r,p]=await Promise.all([
   db.rpc('admin_has_permission',{permission_code:'content.review'}),
   db.rpc('admin_has_permission',{permission_code:'content.publish'})
  ]);
@@ -43,7 +43,7 @@ async function load(){
   node(box,'strong','المراجعات المسجلة: '+decisions.length+' · الموافقات: '+approvals+'/2');
   if(!decisions.length)node(box,'p','لم تسجل مراجعات بعد.','decision');
   decisions.forEach(d=>node(box,'div',decisionLabel(d.decision)+' — '+d.notes+' · '+new Date(d.reviewed_at).toLocaleDateString('ar'),'decision'));
-  if(canReview&&item.created_by!== (await db.auth.getUser()).data.user?.id){
+  if(canReview&&item.created_by!==currentProfileId){
    const form=node(card,'div','','review-actions');
    const notes=node(form,'textarea','');notes.placeholder='اكتب ملاحظات علمية واضحة (10 أحرف على الأقل)';notes.minLength=10;notes.maxLength=4000;
    const select=node(form,'select','');
