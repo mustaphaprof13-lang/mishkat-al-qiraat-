@@ -18,7 +18,8 @@ async function init(){
  if(!data.session){$('qari-loading').hidden=true;showError('هذه المساحة مخصصة للمقرئين المسجلين. يرجى تسجيل الدخول أولاً.');const a=document.createElement('a');a.href='./account.html';a.textContent='الانتقال إلى بوابة الحسابات';$('qari-error').appendChild(document.createElement('br'));$('qari-error').appendChild(a);return;}
  currentUser=data.session.user;
  const me=await client.from('users').select('id,display_name,email,status').eq('auth_user_id',currentUser.id).maybeSingle();
- if(me.error||!me.data){$('qari-loading').hidden=true;return showError('تعذر العثور على ملف الحساب المرتبط.');}\n currentProfileId=me.data.id;
+ if(me.error||!me.data){$('qari-loading').hidden=true;return showError('تعذر العثور على ملف الحساب المرتبط.');}
+ currentProfileId=me.data.id;
  const profile=await client.from('qari_profiles').select('verification_status,biography,verified_at').eq('user_id',me.data.id).maybeSingle();
  $('qari-loading').hidden=true;
  if(profile.error){return showError('تعذر التحقق من ملف المقرئ.');}
