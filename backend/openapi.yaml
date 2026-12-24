@@ -58,6 +58,11 @@ paths:
         "200": { description: Authorized sessions }
         "403": { description: Role or assignment does not permit access }
   /v1/recitation-sessions:
+    get:
+      summary: List sessions visible to the authenticated student or assigned qari
+      responses:
+        "200": { description: Authorized sessions }
+        "403": { description: Role or assignment does not permit access }
     post:
       summary: Request or create a recitation session
       description: Server verifies student identity, qari status, and assignment policy.
