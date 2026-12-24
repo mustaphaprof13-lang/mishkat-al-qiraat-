@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d3027">
+<title>المصحف القرائي | مشكاة القراءات</title><link rel="stylesheet" href="./styles.css">
+<style>
+.reader{padding:48px 7% 80px;background:#f7f5ef;min-height:70vh}.reader-head{max-width:850px;margin:0 auto 28px;text-align:center}.reader-head h1{font-size:clamp(30px,4vw,46px);color:#0d3027;margin:0}.reader-head p{font-size:12px;color:#68736c;line-height:2}.reader-layout{max-width:1100px;margin:auto;display:grid;grid-template-columns:290px 1fr;gap:18px}.control-panel,.mushaf-panel{background:#fff;border:1px solid #e5e1d7;padding:22px}.control-panel h2,.mushaf-panel h2{font-size:16px;color:#0d3027;margin:0 0 16px}.field{display:block;margin:0 0 15px}.field span{display:block;font-size:11px;color:#5d685f;margin-bottom:6px}.field select,.field input{width:100%;padding:11px;border:1px solid #ded9ce;background:#fbfaf7;border-radius:2px;font:inherit;font-size:12px;color:#25372d}.field select:focus,.field input:focus{outline:2px solid #c8a66a;outline-offset:1px}.reader-btn{width:100%;border:0;background:#0d3027;color:#fff;padding:12px;font:inherit;font-size:12px;cursor:pointer}.reader-btn:disabled{opacity:.45;cursor:not-allowed}.mushaf-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e5e1d7;padding-bottom:14px}.status{font-size:10px;padding:4px 9px;background:#f1ede3;color:#8a6b36}.page-placeholder{min-height:300px;display:grid;place-items:center;text-align:center;padding:30px;background:#fbfaf6;margin-top:18px;border:1px solid #e9e3d7}.page-placeholder .ornament{font-size:44px;color:#c5a56b}.page-placeholder h3{font-size:19px;color:#0d3027;margin:5px}.page-placeholder p{font-size:11px;color:#758076;max-width:440px;line-height:2}.reader-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#758076;font-size:10px}.reader-foot button{border:1px solid #d9d2c4;background:white;padding:7px 13px;color:#0d3027;cursor:pointer}.reader-notice{max-width:1100px;margin:18px auto 0;background:#eeeae0;border-right:3px solid #c8a66a;padding:14px 17px;font-size:11px;line-height:2;color:#5e675f}.reader-notice strong{color:#725a31}.reader-status{font-size:11px;color:#68736c;margin-top:12px;min-height:22px}
+@media(max-width:760px){.reader{padding:38px 5% 60px}.reader-layout{grid-template-columns:1fr}.page-placeholder{min-height:250px}.mushaf-top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><nav class="desktop-nav"><a href="./index.html">الرئيسية</a><a href="./qiraat.html">دليل القراءات</a><a href="./index.html#governance">الحوكمة العلمية</a></nav><a class="top-cta" href="./qiraat.html">دليل القراءات ←</a></header>
+<main class="reader">
+<div class="reader-head"><span class="eyebrow">المشروع العلمي التفاعلي</span><h1>المصحف القرائي</h1><p>مساحة عمل أولية لاختيار القراءة والرواية والطريق وموضع الدراسة. ستُربط لاحقاً بقاعدة نصية وقرائية موثقة بعد اعتمادها علمياً.</p></div>
+<div class="reader-layout">
+<aside class="control-panel"><h2>إعداد جلسة الدراسة</h2>
+<label class="field"><span>نطاق الدراسة</span><select id="scope"><option value="minor">القراءات العشر الصغرى</option><option value="major">القراءات العشر الكبرى</option></select></label>
+<label class="field"><span>الإمام</span><select id="imam"><option value="nafi">نافع المدني</option><option value="ibnkathir">ابن كثير المكي</option><option value="abiamr">أبو عمرو البصري</option><option value="ibnamir">ابن عامر الشامي</option><option value="asim">عاصم الكوفي</option><option value="hamza">حمزة الكوفي</option><option value="kisai">الكسائي</option><option value="abijafar">أبو جعفر المدني</option><option value="yaqub">يعقوب الحضرمي</option><option value="khalaf">خلف العاشر</option></select></label>
+<label class="field"><span>الرواية</span><select id="narrator"><option>قالون</option><option>ورش</option></select></label>
+<label class="field"><span>السورة</span><select id="surah"><option value="">اختر السورة عند تفعيل المصحف</option></select></label>
+<label class="field"><span>رقم الآية</span><input id="ayah" type="number" min="1" max="286" value="1"></label>
+<button class="reader-btn" id="prepare">تهيئة جلسة الدراسة</button><div class="reader-status" id="readerStatus" aria-live="polite"></div>
+</aside>
+<section class="mushaf-panel"><div class="mushaf-top"><h2>نافذة المصحف القرائي</h2><span class="status">واجهة تجريبية — المحتوى غير مفعّل</span></div>
+<div class="page-placeholder"><div><div class="ornament">۞</div><h3>موضع التلاوة والدراسة</h3><p id="selectionText">اختر نطاقاً وإماماً ورواية لتهيئة جلسة الدراسة. ستظهر هنا الآيات والبيانات القرائية بعد ربط مصادر النص المعتمدة.</p><p><strong>لا يوجد في هذه النسخة نص قرآني معروض أو أوجه أداء منشورة.</strong></p></div></div>
+<div class="reader-foot"><span>المصدر النصي: لم يُربط بعد</span><span>حالة الاعتماد: غير متاح</span></div>
+</section></div>
+<div class="reader-notice"><strong>ضمانة علمية:</strong> هذه واجهة تصميمية وليست مصحفاً إلكترونياً معتمداً. لا تُعرض الآيات أو الأوجه أو الطرق إلا بعد ربطها بمصدر موثوق، ومراجعتها واعتمادها من اللجنة العلمية. ولا يُستغنى بها عن التلقي والمشافهة.</div>
+</main>
+<footer><a class="brand footer-brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><p>العلم أمانة، والتلقي أصل.</p><span class="copyright">© <span id="year"></span> مشكاة القراءات</span></footer>
+<script>
+const imam=document.getElementById('imam'),narrator=document.getElementById('narrator'),scope=document.getElementById('scope'),status=document.getElementById('readerStatus'),selection=document.getElementById('selectionText');
+const narrators={nafi:['قالون','ورش'],ibnkathir:['البزي','قنبل'],abiamr:['الدوري','السوسي'],ibnamir:['هشام','ابن ذكوان'],asim:['شعبة','حفص'],hamza:['خلف','خلاد'],kisai:['أبو الحارث','الدوري'],abijafar:['ابن وردان','ابن جماز'],yaqub:['رويس','روح'],khalaf:['إسحاق','إدريس']};
+function sync(){const old=narrator.value; narrator.replaceChildren(...narrators[imam.value].map(name=>{const o=document.createElement('option');o.textContent=name;return o}));if([...narrator.options].some(o=>o.value===old))narrator.value=old}
+imam.addEventListener('change',sync);scope.addEventListener('change',()=>{if(scope.value==='major'&&['nafi','ibnkathir','abiamr','ibnamir','asim','hamza','kisai'].includes(imam.value)){status.textContent='تنبيه: اختر الإمام أو الطريق وفق نطاق الدراسة بعد اعتماد تصنيف المسارات علمياً.'}});sync();
+document.getElementById('prepare').addEventListener('click',()=>{const scopeName=scope.value==='minor'?'العشر الصغرى':'العشر الكبرى';const imamName=imam.options[imam.selectedIndex].text;const surah=document.getElementById('surah').value||'لم تُحدد';const ayah=document.getElementById('ayah').value||'1';selection.textContent='جلسة مقترحة: '+scopeName+' — '+imamName+' — رواية '+narrator.value+' — السورة: '+surah+' — الآية: '+ayah+'. لا تتوفر مادة نصية معتمدة للعرض في هذه النسخة.';status.textContent='تم إعداد بيانات الجلسة محلياً. لم يتم تحميل نص قرآني.'});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
