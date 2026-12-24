@@ -22,6 +22,8 @@
 - [المعمارية التقنية](docs/ARCHITECTURE.md)
 - [الحوكمة العلمية](docs/SCIENTIFIC-GOVERNANCE.md)
 - [خارطة الطريق](docs/ROADMAP.md)
+- [نموذج قاعدة البيانات — المرحلة العاشرة](docs/PHASE-10-DATABASE.md)
+- [مخطط PostgreSQL الأولي](db/migrations/001_initial_schema.sql)
 
 ## التقنية المبدئية
 - Next.js + TypeScript للواجهة.
