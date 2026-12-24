@@ -1,0 +1,16 @@
+(() => {
+'use strict';
+const URL='https://jsiqcukwssuvrkvoaxpy.supabase.co';
+const KEY='sb_publishable_FF1gAS2SVVfrVjtHXu6rfw_9MO0-D2c';
+const $=id=>document.getElementById(id);let db,allowed=false;
+const labels={imam:'إمام',narrator:'راوٍ',transmission_path:'طريق'};
+function alertBox(message,error=false){const e=$('history-alert');e.textContent=message;e.style.background=error?'#fff0ed':'#fff4df';e.style.color=error?'#963a2f':'#70521e';}
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function stateSection(title,value){const s=node('section');s.appendChild(node('h3','',title));const pre=node('pre','',value?JSON.stringify(value,null,2):'—');s.appendChild(pre);return s;}
+function render(rows){const root=$('history-list');root.replaceChildren();if(!rows.length){root.appendChild(node('div','history-empty','لا توجد تغييرات مسجلة بعد. ستظهر هنا تلقائياً عند إضافة سجل أو تعديله.'));return;}
+for(const r of rows){const c=node('article','history-card');const title=(labels[r.entity_kind]||r.entity_kind)+' · '+({INSERT:'إضافة',UPDATE:'تعديل',DELETE:'حذف'}[r.operation]||r.operation);c.appendChild(node('h2','',title));const when=new Date(r.occurred_at).toLocaleString('ar');const actor=r.actor_user_id||'غير متاح';const reason=r.change_reason||'لم يُرسل سبب التغيير في الطلب';c.appendChild(node('div','history-meta','التاريخ: '+when+' · المعرّف: '+r.entity_id));c.appendChild(node('div','history-meta','الحساب المنفذ: '+actor));c.appendChild(node('div','history-meta','سبب التغيير: '+reason));if(r.request_id)c.appendChild(node('div','history-meta','معرّف الطلب: '+r.request_id));const states=node('div','history-state');states.appendChild(stateSection('قبل التغيير',r.before_state));states.appendChild(stateSection('بعد التغيير',r.after_state));c.appendChild(states);root.appendChild(c);}
+}
+async function load(){if(!allowed)return;const kind=$('kind-filter').value;let q=db.from('qiraat_catalog_change_log').select('id,entity_kind,entity_id,operation,before_state,after_state,actor_user_id,change_reason,request_id,occurred_at').order('occurred_at',{ascending:false}).limit(100);if(kind)q=q.eq('entity_kind',kind);const r=await q;if(r.error){alertBox('تعذر تحميل سجل التغييرات. تحقق من صلاحيات الحساب.',true);return;}render(r.data||[]);alertBox('تم تحميل '+(r.data||[]).length+' من أحدث السجلات. السجل للقراءة فقط.');}
+async function init(){$('year').textContent=new Date().getFullYear();if(!window.supabase?.createClient){alertBox('تعذر تحميل مكتبة الاتصال.',true);return;}db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true}});const s=await db.auth.getSession();if(s.error||!s.data.session){alertBox('سجّل الدخول بحساب مخوّل لإدارة الفهرس.',true);return;}const p=await db.rpc('admin_has_permission',{permission_code:'qiraat.catalog.manage'});if(p.error||p.data!==true){alertBox('هذه الصفحة مخصصة لمدير الفهرس المخوّل.',true);return;}allowed=true;await load();}
+$('refresh-history').addEventListener('click',load);$('kind-filter').addEventListener('change',load);window.addEventListener('load',init,{once:true});
+})();
