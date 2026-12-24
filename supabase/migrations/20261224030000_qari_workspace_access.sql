@@ -12,7 +12,7 @@ AS $$
   LIMIT 1;
 $$;
 REVOKE ALL ON FUNCTION private.current_user_id() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION private.current_user_id() TO authenticated;
+GRANT USAGE ON SCHEMA private TO authenticated;\nGRANT EXECUTE ON FUNCTION private.current_user_id() TO authenticated;
 
 DROP POLICY IF EXISTS users_read_assigned_students_for_verified_qari ON public.users;
 CREATE POLICY users_read_assigned_students_for_verified_qari
