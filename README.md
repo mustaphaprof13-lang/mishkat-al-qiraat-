@@ -47,3 +47,11 @@
 
 ## اللغات
 العربية أولاً، مع تصميم قابل للتوسع إلى الإنجليزية والفرنسية.
+
+
+## المرحلة السابعة عشرة: لوحة الإدارة المركزية
+- لوحة الإدارة: [admin.html](./admin.html)
+- منطق الواجهة: [admin.js](./admin.js)
+- وثيقة المرحلة: [docs/PHASE-17-ADMIN-CONSOLE.md](./docs/PHASE-17-ADMIN-CONSOLE.md)
+- هجرة Supabase: [20261224030000_admin_console_baseline.sql](./supabase/migrations/20261224030000_admin_console_baseline.sql)
+- لا تمنح الهجرة دور مدير تلقائياً؛ يلزم تعيين أول مدير من قناة موثوقة بعد التحقق من الحساب.
