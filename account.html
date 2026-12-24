@@ -26,6 +26,11 @@
 <label>تأكيد كلمة المرور<input id="signup-confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="أعد كتابة كلمة المرور"></label>
 <button class="primary" type="submit">إنشاء الحساب</button>
 </form>
+<form id="recovery-form" class="auth-form" hidden>
+<label>كلمة المرور الجديدة<input id="recovery-password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="ثمانية أحرف على الأقل"></label>
+<label>تأكيد كلمة المرور الجديدة<input id="recovery-confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="أعد كتابة كلمة المرور"></label>
+<button class="primary" type="submit">حفظ كلمة المرور الجديدة</button>
+</form>
 <div id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></div>
 <div id="profile" class="profile" hidden><strong>حالة الحساب</strong><div id="profile-email"></div><div id="profile-status"></div><button id="logout" type="button">تسجيل الخروج</button></div>
 </section>
