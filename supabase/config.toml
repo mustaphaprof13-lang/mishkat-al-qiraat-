@@ -1,0 +1,24 @@
+# Supabase CLI project configuration.
+# This file contains no project credentials or deployment identifiers.
+project_id = "mishkat-al-qiraat"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 500
+
+[db]
+# Local development defaults; align the major version with the hosted project
+# before running migrations. Do not infer production settings from this file.
+port = 54322
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+enable_signup = false
