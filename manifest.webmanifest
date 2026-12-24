@@ -1,0 +1,13 @@
+{
+  "name": "مشكاة القراءات",
+  "short_name": "مشكاة",
+  "description": "منصة علمية وتعليمية لتعلم القراءات العشر وإتقان التلاوة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#0d3027",
+  "icons": [{"src":"./public/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
