@@ -54,4 +54,5 @@
 - منطق الواجهة: [admin.js](./admin.js)
 - وثيقة المرحلة: [docs/PHASE-17-ADMIN-CONSOLE.md](./docs/PHASE-17-ADMIN-CONSOLE.md)
 - هجرة Supabase: [20261224030000_admin_console_baseline.sql](./supabase/migrations/20261224030000_admin_console_baseline.sql)
-- لا تمنح الهجرة دور مدير تلقائياً؛ يلزم تعيين أول مدير من قناة موثوقة بعد التحقق من الحساب.
+- الهجرات: 20261224030000_admin_console_baseline و20261224031000_admin_select_policy_consolidation و20261224032000_admin_actor_binding_hardening.
+- لا تمنح الهجرات دور مدير تلقائياً؛ يلزم تعيين أول مدير من قناة موثوقة بعد التحقق من الحساب.
