@@ -8,7 +8,14 @@ function empty(id,t){$(id).replaceChildren();el($(id),'p',t,'admin-note');}
 async function init(){
  if(!window.supabase?.createClient){$('admin-loading').hidden=true;return msg('admin-error','تعذر تحميل مكتبة الحسابات.');}
  db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- const {data,error}=await db.auth.getSession();if(error||!data.session){$('admin-loading').hidden=true;return msg('admin-error','سجّل الدخول أولاً من بوابة الحسابات.');}
+ let sessionResult=null,sessionError=null;
+ for(let attempt=0;attempt<4;attempt++){
+   const result=await db.auth.getSession();sessionResult=result.data?.session||null;sessionError=result.error||null;
+   if(sessionResult||sessionError)break;
+   await new Promise(resolve=>setTimeout(resolve,500));
+ }
+ if(sessionError){$('admin-loading').hidden=true;console.error('Admin session read failed',sessionError);return msg('admin-error','تعذر قراءة جلسة الدخول من التخزين المحلي للمتصفح. افتح بوابة الحسابات ولوحة الإدارة في المتصفح نفسه، ثم أعد المحاولة.');}
+ if(!sessionResult){$('admin-loading').hidden=true;return msg('admin-error','لا توجد جلسة دخول محفوظة في هذا المتصفح. ارجع إلى بوابة الحسابات، وتأكد من ظهور حالة الحساب، ثم افتح لوحة الإدارة من الرابط الموجود داخل بطاقة الحساب وفي المتصفح نفسه.');}
  const verified=await db.auth.getUser();if(verified.error||!verified.data.user){$('admin-loading').hidden=true;return msg('admin-error','تعذر التحقق من هوية الجلسة. سجّل الخروج ثم ادخل مجدداً.');}
  const activeEmail=verified.data.user.email||'غير متاح';
  const me=await db.from('users').select('id').eq('auth_user_id',verified.data.user.id).maybeSingle();
