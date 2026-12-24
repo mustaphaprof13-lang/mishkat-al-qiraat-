@@ -29,7 +29,7 @@
 - [تأسيس Supabase — المرحلة الثانية عشرة](docs/PHASE-12-SUPABASE-FOUNDATION.md)
 - [المصادقة وسياسات الوصول — المرحلة الثالثة عشرة](docs/PHASE-13-AUTH-RLS.md)
 - [بوابة الحسابات — المرحلة الرابعة عشرة](docs/PHASE-14-AUTH-PORTAL.md)
-- [مساحة الطالب — المرحلة الخامسة عشرة](docs/PHASE-15-STUDENT-SPACE.md)
+- [مساحة الطالب — المرحلة الخامسة عشرة](docs/PHASE-15-STUDENT-SPACE.md)\n- [مساحة المقرئ — المرحلة السادسة عشرة](docs/PHASE-16-QARI-WORKSPACE.md)
 - [إعداد Supabase CLI](supabase/config.toml)
 - [هجرات قاعدة البيانات](supabase/migrations/)
 
