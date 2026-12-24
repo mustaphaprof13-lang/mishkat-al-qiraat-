@@ -26,6 +26,9 @@
 - [مخطط PostgreSQL الأولي](db/migrations/001_initial_schema.sql)
 - [أساس واجهة الخدمات الخلفية — المرحلة الحادية عشرة](docs/PHASE-11-API-FOUNDATION.md)
 - [عقد API (OpenAPI)](backend/openapi.yaml)
+- [تأسيس Supabase — المرحلة الثانية عشرة](docs/PHASE-12-SUPABASE-FOUNDATION.md)
+- [إعداد Supabase CLI](supabase/config.toml)
+- [هجرات قاعدة البيانات](supabase/migrations/)
 
 ## التقنية المبدئية
 - Next.js + TypeScript للواجهة.
