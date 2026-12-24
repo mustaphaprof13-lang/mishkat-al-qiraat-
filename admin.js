@@ -9,8 +9,10 @@ async function init(){
  if(!window.supabase?.createClient){$('admin-loading').hidden=true;return msg('admin-error','تعذر تحميل مكتبة الحسابات.');}
  db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const {data,error}=await db.auth.getSession();if(error||!data.session){$('admin-loading').hidden=true;return msg('admin-error','سجّل الدخول أولاً من بوابة الحسابات.');}
- const me=await db.from('users').select('id').eq('auth_user_id',data.session.user.id).maybeSingle();
- if(me.error||!me.data){$('admin-loading').hidden=true;return msg('admin-error','تعذر العثور على ملف الحساب.');}profileId=me.data.id;
+ const verified=await db.auth.getUser();if(verified.error||!verified.data.user){$('admin-loading').hidden=true;return msg('admin-error','تعذر التحقق من هوية الجلسة. سجّل الخروج ثم ادخل مجدداً.');}
+ const activeEmail=verified.data.user.email||'غير متاح';
+ const me=await db.from('users').select('id').eq('auth_user_id',verified.data.user.id).maybeSingle();
+ if(me.error||!me.data){$('admin-loading').hidden=true;console.error('Admin profile lookup failed',me.error);return msg('admin-error',me.error?'تعذر قراءة ملف الحساب من قاعدة البيانات. البريد المسجل في الجلسة الحالية: '+activeEmail+'. سجّل الخروج ثم ادخل بالبريد mustaphaprof13@gmail.com.':'لا يوجد ملف مرتبط بالجلسة الحالية ('+activeEmail+'). سجّل الخروج ثم ادخل بالبريد mustaphaprof13@gmail.com.');}profileId=me.data.id;
  const p=await db.rpc('admin_has_permission',{permission_code:'admin.dashboard.read'});$('admin-loading').hidden=true;
  if(p.error||p.data!==true)return msg('admin-error','لا تملك صلاحية فتح لوحة الإدارة. يجب منح حسابك دوراً مناسباً من قناة إدارية موثوقة.');
  $('admin-content').hidden=false;await load();
