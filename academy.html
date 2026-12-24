@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d3027">
+<meta name="description" content="أكاديمية مشكاة القراءات: تصور تعليمي متدرج للطلاب والمقرئين.">
+<title>الأكاديمية | مشكاة القراءات</title><link rel="stylesheet" href="./styles.css">
+<style>
+.academy{min-height:70vh;background:#f7f5ef;padding:52px 7% 85px}.academy-head{max-width:850px;margin:0 auto 32px;text-align:center}.academy-head h1{font-size:clamp(30px,4vw,46px);color:#0d3027;margin:0}.academy-head p{font-size:12px;color:#68736c;line-height:2}.academy-wrap{max-width:1120px;margin:auto}.notice{background:#eeeae0;border-right:3px solid #c8a66a;padding:13px 17px;font-size:11px;line-height:2;color:#5e675f;margin-bottom:24px}.role-tabs{display:flex;gap:10px;margin-bottom:20px}.role-tabs button,.level-tabs button{border:1px solid #dcd6c9;background:#fff;padding:10px 17px;color:#405047;font:inherit;font-size:12px;cursor:pointer}.role-tabs button[aria-pressed=true],.level-tabs button[aria-pressed=true]{background:#0d3027;color:#fff;border-color:#0d3027}.academy-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.academy-card{background:#fff;border:1px solid #e5e1d7;padding:23px}.academy-card h2{font-size:17px;color:#0d3027;margin:0 0 12px}.academy-card p,.academy-card li{font-size:11px;line-height:2;color:#69746c}.academy-card ul{padding-right:18px}.level-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.level-detail{background:#fbfaf6;border:1px solid #e9e3d7;padding:17px}.level-detail h3{font-size:15px;color:#0d3027;margin:0 0 5px}.level-detail p{margin:0}.progress-track{height:7px;background:#e9e5dc;margin:13px 0 5px}.progress-track span{display:block;height:100%;width:0;background:#c5a56b}.task-list{display:grid;gap:9px}.task{display:flex;align-items:flex-start;gap:9px;font-size:11px;color:#536057}.task input{accent-color:#174b3c;margin-top:5px}.resource-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.resource-links a{font-size:11px;color:#9b7945;border:1px solid #e5e1d7;padding:8px 11px;background:#fbfaf7}.teacher-panel{display:none}.teacher-panel.active{display:block}.student-panel.hidden{display:none}.academy-status{font-size:11px;color:#68736c;min-height:20px;margin-top:8px}
+@media(max-width:760px){.academy{padding:38px 5% 60px}.academy-grid{grid-template-columns:1fr}.role-tabs{display:grid;grid-template-columns:1fr 1fr}.academy-card{padding:18px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><nav class="desktop-nav"><a href="./index.html">الرئيسية</a><a href="./qiraat.html">دليل القراءات</a><a href="./reader.html">المصحف القرائي</a><a href="./encyclopedia.html">الموسوعة</a></nav><a class="top-cta" href="./index.html">الرئيسية ←</a></header>
+<main class="academy">
+<div class="academy-head"><span class="eyebrow">التعليم والتلقي والإتقان</span><h1>أكاديمية مشكاة القراءات</h1><p>بيئة تعليمية متدرجة تربط الطالب بالمقرئ، وتجمع الدروس والتدريب والتقييم والمتابعة في مسار واضح.</p></div>
+<div class="academy-wrap">
+<div class="notice"><strong>تنبيه بشأن النسخة الحالية:</strong> هذه واجهة أكاديمية أولية تعمل محلياً داخل المتصفح. لا يوجد تسجيل حسابات أو إرسال تسميع أو تخزين سحابي في هذه المرحلة. لا تُمنح إجازة رقمية، وإنما تكون بعد التلقي والمشافهة وإقرار شيخ مؤهل.</div>
+<div class="role-tabs" aria-label="نوع الواجهة"><button id="studentTab" aria-pressed="true">مساحة الطالب</button><button id="teacherTab" aria-pressed="false">مساحة المقرئ</button></div>
+<section id="studentPanel" class="student-panel">
+<div class="academy-grid">
+<article class="academy-card"><span class="eyebrow">مسار التعلّم</span><h2>اختر مرحلتك العلمية</h2><p>المستويات التالية تصور تنظيمي أولي، ويُفتح كل مسار وفق المتطلبات العلمية واعتماد المقرئين.</p>
+<div class="level-tabs" role="group" aria-label="المستويات"><button data-level="0" aria-pressed="true">التأسيس</button><button data-level="1" aria-pressed="false">التجويد</button><button data-level="2" aria-pressed="false">الصغرى</button><button data-level="3" aria-pressed="false">الكبرى</button></div>
+<div class="level-detail"><h3 id="levelTitle">التأسيس وضبط التلاوة</h3><p id="levelDescription">تهيئة الطالب، ومراجعة القراءة الصحيحة ومخارج الحروف والمهارات اللازمة قبل الانتقال إلى دراسة التجويد.</p></div>
+</article>
+<article class="academy-card"><span class="eyebrow">خطة متابعة شخصية تجريبية</span><h2>مهامك التعليمية</h2><p>يمكنك تحديد ما أنجزته على هذا الجهاز فقط؛ لا تُرسل البيانات إلى أي خادم.</p>
+<div class="task-list"><label class="task"><input type="checkbox"> مراجعة الورد القرآني اليومي</label><label class="task"><input type="checkbox"> مراجعة درس التجويد الحالي</label><label class="task"><input type="checkbox"> الاستماع إلى توجيهات المقرئ</label><label class="task"><input type="checkbox"> الاستعداد لمجلس التسميع</label></div>
+<div class="progress-track"><span id="progressBar"></span></div><div id="progressText" class="academy-status" aria-live="polite">الإنجاز: 0 من 4 مهام</div>
+</article>
+<article class="academy-card"><span class="eyebrow">موارد مشكاة</span><h2>أدواتك التعليمية</h2><p>انتقل إلى الوحدات الموجودة في المشروع لمتابعة الفهرس والمراجع وتجربة التسجيل المحلي.</p><div class="resource-links"><a href="./qiraat.html">دليل القراءات</a><a href="./encyclopedia.html">الموسوعة القرائية</a><a href="./reader.html">المصحف القرائي التجريبي</a><a href="./lab.html">مختبر التسجيل الصوتي</a></div></article>
+<article class="academy-card"><span class="eyebrow">التقييم والإجازة</span><h2>كيف يُقاس التقدم؟</h2><ul><li>تقييم مرحلي للمعرفة النظرية والمهارات.</li><li>تسميع ومراجعة مباشرة مع مقرئ مؤهل.</li><li>توثيق ملاحظات الشيخ وسجل التلقي بعد بناء نظام آمن.</li><li>الإجازة لا تصدر إلا بإقرار الشيخ وفق الضوابط العلمية.</li></ul></article>
+</div></section>
+<section id="teacherPanel" class="teacher-panel"><div class="academy-grid">
+<article class="academy-card"><span class="eyebrow">مساحة المقرئ</span><h2>إشراف علمي وتعليمي</h2><p>تصور أولي للأدوات التي ستتاح للمقرئين بعد التحقق من الهوية والصلاحيات.</p><ul><li>إدارة الحلقات والمجموعات التعليمية.</li><li>تحديد خطة الطالب ومواعيد التسميع.</li><li>تدوين الملاحظات العلمية ومتابعة التصحيح.</li><li>اعتماد مراحل التقدم وسجل التلقي.</li></ul></article>
+<article class="academy-card"><span class="eyebrow">ضبط الصلاحيات</span><h2>اعتماد المقرئ قبل التفعيل</h2><p>لا تُفعّل صلاحيات الإقراء أو اعتماد السجلات إلا بعد التحقق الإداري والعلمي من أهلية المقرئ، وربط حسابه بنظام آمن.</p><div class="notice">لا توجد حالياً حسابات مقرئين أو سجلات طلاب حقيقية متصلة بهذه الواجهة.</div></article>
+</div></section>
+</div></main>
+<footer><a class="brand footer-brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><p>التقنية تعين على التعلم، والتلقي أصل الإقراء.</p><span class="copyright">© <span id="year"></span> مشكاة القراءات</span></footer>
+<script src="./academy.js"></script>
+</body></html>
