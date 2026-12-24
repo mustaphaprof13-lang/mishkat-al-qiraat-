@@ -1,0 +1,131 @@
+openapi: 3.1.0
+info:
+  title: Mishkat Al-Qiraat API
+  version: 0.1.0
+  description: >
+    Contract draft only. No running API, credentials, or deployed service is
+    included. All protected operations require server-side authorization.
+servers:
+  - url: https://api.example.invalid
+    description: Placeholder; replace after selecting and configuring a host.
+security:
+  - bearerAuth: []
+paths:
+  /v1/health:
+    get:
+      security: []
+      summary: Service health
+      responses:
+        "200":
+          description: Service is reachable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /v1/me:
+    get:
+      summary: Read the authenticated user's basic profile
+      responses:
+        "200":
+          description: Current profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        "401": { description: Authentication required }
+  /v1/courses:
+    get:
+      security: []
+      summary: List published courses only
+      responses:
+        "200":
+          description: Published course catalogue
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Course' }
+  /v1/enrollments:
+    get:
+      summary: List the current student's enrollments
+      responses:
+        "200": { description: Own enrollments }
+        "401": { description: Authentication required }
+  /v1/recitation-sessions:
+    get:
+      summary: List sessions visible to the authenticated student or assigned qari
+      responses:
+        "200": { description: Authorized sessions }
+        "403": { description: Role or assignment does not permit access }
+  /v1/recitation-sessions:
+    post:
+      summary: Request or create a recitation session
+      description: Server verifies student identity, qari status, and assignment policy.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [teacher_user_id, scope_description]
+              properties:
+                teacher_user_id: { type: string, format: uuid }
+                scope_description: { type: string, minLength: 3, maxLength: 2000 }
+      responses:
+        "201": { description: Session created or request recorded }
+        "401": { description: Authentication required }
+        "403": { description: Not permitted }
+  /v1/audio-submissions:
+    post:
+      summary: Create private audio upload intent
+      description: >
+        Requires valid recording consent and an authorized session. The API
+        returns a short-lived upload URL; it never makes the object public.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recitation_session_id, recording_consent_id, media_type]
+              properties:
+                recitation_session_id: { type: string, format: uuid }
+                recording_consent_id: { type: string, format: uuid }
+                media_type: { type: string, enum: [audio/webm, audio/ogg, audio/mp4, audio/mpeg] }
+      responses:
+        "201": { description: Private upload intent created }
+        "403": { description: Consent or session authorization missing }
+  /v1/reviews:
+    post:
+      summary: Submit a scholarly review decision
+      description: Restricted to an assigned verified reviewer; approval workflow remains multi-stage.
+      responses:
+        "201": { description: Review recorded }
+        "403": { description: Reviewer assignment or permission missing }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok] }
+    Profile:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        display_name: { type: string }
+        roles:
+          type: array
+          items: { type: string }
+    Course:
+      type: object
+      required: [id, title, level_code]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        level_code: { type: string }
