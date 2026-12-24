@@ -56,3 +56,7 @@
 - هجرة Supabase: [20261224030000_admin_console_baseline.sql](./supabase/migrations/20261224030000_admin_console_baseline.sql)
 - الهجرات: 20261224030000_admin_console_baseline و20261224031000_admin_select_policy_consolidation و20261224032000_admin_actor_binding_hardening.
 - لا تمنح الهجرات دور مدير تلقائياً؛ يلزم تعيين أول مدير من قناة موثوقة بعد التحقق من الحساب.
+
+
+## النشر
+يُدار نشر الموقع الثابت عبر GitHub Actions باستخدام الملف `.github/workflows/pages.yml`، ويُنشر محتوى جذر المستودع عند الدفع إلى الفرع `main`.
