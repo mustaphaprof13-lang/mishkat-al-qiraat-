@@ -2,7 +2,7 @@
 
 ## Delivered
 - Replaced the explanatory account page with a Supabase Auth browser client.
-- Added email/password signup, sign-in, sign-out, and password-reset request flows.
+- Added email/password signup, sign-in, sign-out, password-reset requests, and the password-recovery completion form.
 - Signup metadata contains only a display name; it does not grant roles.
 - The client uses the project's publishable key only. No service-role or secret key is present.
 - The signup redirect points to the current account page. The project must allow the deployed GitHub Pages URL in Auth URL Configuration.
@@ -22,4 +22,5 @@
 ## Verification status
 - Confirmed the project is ACTIVE_HEALTHY and retrieved its API URL and active publishable key.
 - Confirmed the application profile schema contains display_name and auth_user_id.
-- Browser signup/sign-in cannot be end-to-end tested without a real user email inbox and the deployed redirect allowlist. Do not treat the portal as publicly launched until those checks pass.
+- Audited database grants and RLS policies: the public client has only the intended table privileges; no authenticated table-level UPDATE grant exists on users. No Storage buckets exist yet.
+- Browser signup/sign-in and password recovery cannot be end-to-end tested without a real user email inbox and the deployed redirect allowlist. The GitHub Pages URL could not be independently fetched during this verification. Do not treat the portal as publicly launched until those checks pass.
