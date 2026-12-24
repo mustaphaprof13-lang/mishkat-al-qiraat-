@@ -17,12 +17,17 @@ create table if not exists public.qiraat_profile_citations (
 alter table public.qiraat_profile_citations enable row level security;
 revoke all on public.qiraat_profile_citations from anon, authenticated;
 grant select, insert, delete on public.qiraat_profile_citations to authenticated;
+create policy citations_read_for_qiraat_catalog_managers on public.citations for select to authenticated using ((select private.has_permission('qiraat.catalog.manage')));
+create policy sources_read_for_qiraat_catalog_managers on public.sources for select to authenticated using ((select private.has_permission('qiraat.catalog.manage')));
 create policy qiraat_profile_citations_read_authorized on public.qiraat_profile_citations for select to authenticated using ((select private.has_permission('qiraat.catalog.manage')) or (select private.has_permission('content.review')));
 create policy qiraat_profile_citations_manager_insert on public.qiraat_profile_citations for insert to authenticated with check ((select private.has_permission('qiraat.catalog.manage')) and created_by=(select private.current_user_id()) and review_status='pending' and reviewed_by is null and reviewed_at is null and exists(select 1 from public.qiraat_entity_profiles p where p.id=profile_id and p.profile_status <> 'verified'));
 create policy qiraat_profile_citations_manager_delete on public.qiraat_profile_citations for delete to authenticated using ((select private.has_permission('qiraat.catalog.manage')) and review_status='pending' and exists(select 1 from public.qiraat_entity_profiles p where p.id=profile_id and p.profile_status <> 'verified'));
 create policy qiraat_profile_citations_reviewer_read_profiles on public.qiraat_entity_profiles for select to authenticated using ((select private.has_permission('content.review')));
 create policy citations_read_for_scientific_review on public.citations for select to authenticated using ((select private.has_permission('content.review')));
 create policy sources_read_for_scientific_review on public.sources for select to authenticated using ((select private.has_permission('content.review')));
+create or replace function private.set_qiraat_profile_citation_actor() returns trigger language plpgsql security definer set search_path='' as $ begin if auth.uid() is null then raise exception 'Authentication required' using errcode='42501'; end if; new.created_by:=private.current_user_id(); new.review_status:='pending'; new.reviewed_by:=null; new.reviewed_at:=null; new.review_note:=null; return new; end; $;
+revoke all on function private.set_qiraat_profile_citation_actor() from public,anon,authenticated;
+create trigger qiraat_profile_citations_set_actor before insert on public.qiraat_profile_citations for each row execute function private.set_qiraat_profile_citation_actor();
 create or replace function public.review_qiraat_profile_citation(p_link_id uuid,p_decision text,p_note text)
 returns void language plpgsql security definer set search_path='' as $$
 declare v_link public.qiraat_profile_citations%rowtype; v_source_status text; v_citation_status text; v_reviewer uuid;
