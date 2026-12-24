@@ -2,35 +2,35 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d3027">
-<meta name="description" content="تصميم بوابة الحسابات والصلاحيات في مشكاة القراءات.">
-<title>بوابة الحسابات | مشكاة القراءات</title><link rel="stylesheet" href="./styles.css">
+<meta name="description" content="بوابة التسجيل والدخول الآمن في مشكاة القراءات.">
+<title>الحسابات | مشكاة القراءات</title><link rel="stylesheet" href="./styles.css">
 <style>
-.accounts{min-height:70vh;background:#f7f5ef;padding:48px 6% 78px}.account-wrap{max-width:1080px;margin:auto}.account-head{text-align:center;max-width:780px;margin:0 auto 26px}.account-head h1{font-size:clamp(29px,5vw,44px);color:#0d3027;margin:8px}.account-head p{font-size:12px;line-height:2;color:#68736c}.demo-warning{background:#fff8e9;border:1px solid #e6d6b5;border-right:4px solid #b18a4e;padding:14px 17px;font-size:12px;line-height:2;color:#685532;margin-bottom:20px}.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.role{background:white;border:1px solid #e5e1d7;padding:19px}.role h2{font-size:16px;color:#0d3027;margin:0 0 8px}.role p{font-size:11px;line-height:2;color:#69736b;margin:0 0 8px}.role ul{padding-right:18px;margin:0;color:#59665c;font-size:11px;line-height:2}.matrix{background:white;border:1px solid #e5e1d7;padding:18px;margin-top:18px;overflow-x:auto}.matrix h2{font-size:17px;color:#0d3027;margin:0 0 12px}.matrix table{border-collapse:collapse;width:100%;min-width:610px;font-size:11px}.matrix th,.matrix td{border-bottom:1px solid #eee9df;padding:10px;text-align:right}.matrix th{color:#856b3e;background:#faf8f2}.yes{color:#236348;font-weight:bold}.no{color:#9a6156}.account-note{font-size:11px;color:#68736c;line-height:2;margin-top:17px}
-@media(max-width:760px){.accounts{padding:36px 5% 58px}.role-grid{grid-template-columns:1fr}}
+.accounts{min-height:70vh;background:#f7f5ef;padding:42px 5% 76px}.account-wrap{max-width:920px;margin:auto}.account-head{text-align:center;max-width:700px;margin:0 auto 24px}.account-head h1{font-size:clamp(28px,5vw,42px);color:#0d3027;margin:8px}.account-head p{font-size:13px;line-height:2;color:#68736c}.auth-card{max-width:560px;margin:auto;background:#fff;border:1px solid #e5e1d7;padding:clamp(18px,4vw,30px);box-shadow:0 12px 36px #142a1b0a}.auth-tabs{display:flex;gap:8px;margin-bottom:22px}.auth-tabs button,.auth-form button{font:inherit;cursor:pointer;border:0;border-radius:3px;padding:12px 16px}.auth-tabs button{flex:1;background:#f2f0e9;color:#365044}.auth-tabs button.active,.auth-form button.primary{background:#0d3027;color:#fff}.auth-form{display:grid;gap:13px}.auth-form label{font-size:13px;color:#42554a}.auth-form input{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid #dcded5;border-radius:3px;padding:13px;font:inherit;direction:rtl;background:#fff}.auth-form button{margin-top:5px}.auth-form button:disabled{opacity:.6;cursor:wait}.auth-message{padding:12px;background:#f4f5ef;color:#315541;line-height:1.9;font-size:13px;margin-top:16px;white-space:pre-wrap}.auth-message.error{background:#fff0ed;color:#8a3529}.auth-message[hidden],.auth-form[hidden],.profile[hidden]{display:none}.profile{background:#f4f5ef;padding:16px;margin-top:16px;line-height:2}.profile button{font:inherit;background:#fff;border:1px solid #ddd;padding:9px 14px;cursor:pointer}.security-note{font-size:12px;line-height:2;color:#69736b;margin:18px auto 0;max-width:560px}.security-note a{color:#315541}
+@media(max-width:600px){.accounts{padding:30px 4% 55px}}
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><nav class="desktop-nav"><a href="./index.html">الرئيسية</a><a href="./academy.html">الأكاديمية</a><a href="./majalis.html">المجالس والتلقي</a><a href="./review-center.html">المراجعة العلمية</a></nav><a class="top-cta" href="./index.html">الرئيسية ←</a></header>
 <main class="accounts"><div class="account-wrap">
-<div class="account-head"><span class="eyebrow">هوية آمنة وصلاحيات واضحة</span><h1>بوابة الحسابات والصلاحيات</h1><p>تصميم أولي للأدوار التي ستعمل داخل مشكاة القراءات، مع فصل صلاحيات التعليم عن اعتماد المحتوى العلمي والإدارة التقنية.</p></div>
-<div class="demo-warning"><strong>حالة التنفيذ:</strong> هذه صفحة توضيحية وليست تسجيل دخول فعلياً. لا تنشئ حساباً ولا تطلب كلمة مرور ولا تحفظ بيانات شخصية. تفعيل الحسابات يتطلب خدمة خلفية آمنة وقاعدة بيانات ومراجعة أمنية.</div>
-<div class="role-grid">
-<article class="role"><h2>الطالب</h2><p>يتابع مساره التعليمي ويتواصل مع مقرئه.</p><ul><li>ملف تعليمي وتقدم الدروس</li><li>طلب جلسة وتسميع</li><li>إدارة موافقات التسجيلات</li></ul></article>
-<article class="role"><h2>المقرئ / المعلم</h2><p>يدير الطلاب والجلسات ضمن تكليف موثق.</p><ul><li>عرض الطلاب المسندين إليه</li><li>تدوين الملاحظات التعليمية</li><li>إدارة مواعيد المجالس</li></ul></article>
-<article class="role"><h2>المراجع العلمي</h2><p>يراجع المواد في نطاق اختصاصه.</p><ul><li>فحص المصدر والإحالات</li><li>إبداء قرار وملاحظات مراجعة</li><li>لا ينشر وحده دون مسار الاعتماد</li></ul></article>
-<article class="role"><h2>مسؤول المحتوى</h2><p>يحرر المواد وينظم بياناتها.</p><ul><li>إنشاء مسودات المحتوى</li><li>إدارة بيانات المصادر</li><li>لا يمنح اعتماداً علمياً</li></ul></article>
-<article class="role"><h2>مسؤول النظام</h2><p>يدير البنية التقنية والصلاحيات.</p><ul><li>إدارة الحسابات والأدوار</li><li>متابعة الأمن والنسخ الاحتياطي</li><li>لا يتدخل في الحكم العلمي</li></ul></article>
-<article class="role"><h2>إدارة المنصة</h2><p>تشرف على التشغيل والسياسات العامة.</p><ul><li>إدارة الخدمات والدعم</li><li>مراجعة مؤشرات التشغيل</li><li>لا تتجاوز قرار اللجنة العلمية</li></ul></article>
-</div>
-<section class="matrix"><h2>مصفوفة الصلاحيات المقترحة</h2><table><thead><tr><th>الإجراء</th><th>الطالب</th><th>المقرئ</th><th>المراجع</th><th>مسؤول المحتوى</th><th>مسؤول النظام</th></tr></thead><tbody>
-<tr><td>إدارة الملف الشخصي</td><td class="yes">نعم</td><td class="yes">نعم</td><td class="yes">نعم</td><td class="yes">نعم</td><td class="yes">إدارياً</td></tr>
-<tr><td>عرض تسجيلات الطالب المسندة</td><td class="yes">ملفّه</td><td class="yes">بالتكليف</td><td class="no">لا</td><td class="no">لا</td><td class="no">لا افتراضياً</td></tr>
-<tr><td>إضافة ملاحظات تعليمية</td><td class="no">لا</td><td class="yes">نعم</td><td class="no">لا</td><td class="no">لا</td><td class="no">لا</td></tr>
-<tr><td>مراجعة مادة علمية</td><td class="no">لا</td><td class="no">بتكليف منفصل</td><td class="yes">ضمن الاختصاص</td><td class="no">لا</td><td class="no">لا</td></tr>
-<tr><td>اعتماد مادة علمية</td><td class="no">لا</td><td class="no">حسب تفويض علمي موثق</td><td class="no">ليس منفرداً</td><td class="no">لا</td><td class="no">لا</td></tr>
-<tr><td>إدارة أدوار الحسابات</td><td class="no">لا</td><td class="no">لا</td><td class="no">لا</td><td class="no">لا</td><td class="yes">مقيدة ومدققة</td></tr>
-</tbody></table></section>
-<p class="account-note">مبدأ أمني: أقل صلاحية لازمة، ومصادقة قوية للأدوار الحساسة، وسجل تدقيق لكل تغيير في الصلاحيات. لا يجوز لمسؤول النظام الاطلاع على تسجيلات الطلاب لمجرد امتلاكه صلاحية تقنية.</p>
+<div class="account-head"><span class="eyebrow">بوابة الهوية الرقمية</span><h1>مرحباً بك في مشكاة القراءات</h1><p>أنشئ حساباً للانضمام إلى الرحلة التعليمية، أو سجّل الدخول لمتابعة حسابك.</p></div>
+<section class="auth-card" aria-label="تسجيل الحساب">
+<div class="auth-tabs"><button type="button" id="tab-login" class="active">تسجيل الدخول</button><button type="button" id="tab-signup">إنشاء حساب</button></div>
+<form id="login-form" class="auth-form">
+<label>البريد الإلكتروني<input id="login-email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+<label>كلمة المرور<input id="login-password" type="password" autocomplete="current-password" required minlength="8" placeholder="ثمانية أحرف على الأقل"></label>
+<button class="primary" type="submit">دخول آمن</button><button type="button" id="forgot-password">نسيت كلمة المرور؟</button>
+</form>
+<form id="signup-form" class="auth-form" hidden>
+<label>الاسم الذي سيظهر في المنصة<input id="signup-name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="الاسم الكامل"></label>
+<label>البريد الإلكتروني<input id="signup-email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+<label>كلمة المرور<input id="signup-password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="ثمانية أحرف على الأقل"></label>
+<label>تأكيد كلمة المرور<input id="signup-confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="أعد كتابة كلمة المرور"></label>
+<button class="primary" type="submit">إنشاء الحساب</button>
+</form>
+<div id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></div>
+<div id="profile" class="profile" hidden><strong>حالة الحساب</strong><div id="profile-email"></div><div id="profile-status"></div><button id="logout" type="button">تسجيل الخروج</button></div>
+</section>
+<p class="security-note">تُنشأ الحسابات الجديدة بصلاحية طالب فقط. لا يمكن اختيار صفة مقرئ أو مراجع أو مسؤول ذاتياً. لا ترفع أي تسجيل صوتي عبر هذه البوابة حالياً. لا تشارك كلمة مرورك مع أي شخص. <a href="./docs/SECURITY-PRIVACY-BASELINE.md">اقرأ سياسة الأساس الأمني</a>.</p>
 </div></main>
 <footer><a class="brand footer-brand" href="./index.html"><span class="brand-mark">م</span><span><strong>مشكاة القراءات</strong><small>MISHKAT AL-QIRAAT</small></span></a><p>العلم أمانة، والخصوصية حق.</p><span class="copyright">© <span id="year"></span> مشكاة القراءات</span></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js" defer></script><script src="./account.js" defer></script>
 </body></html>
